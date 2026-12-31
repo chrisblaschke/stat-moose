@@ -34,8 +34,18 @@ def validate(name):
     path = ROOT / name
     if name.endswith(".parquet"):
         import pyarrow.parquet as pq
-        if not pq.read_metadata(path).num_rows:
+        table = pq.read_metadata(path)
+        if not table.num_rows:
             raise ValueError("empty table")
+        columns = {
+            "games.parquet": "id slug d s ty tm opp ok_games ok_pts",
+            "complete.parquet": "s ty stat complete missing",
+            "box.parquet": "gid pid d s ty n tid oid pts",
+            "old.parquet": "pid slug n s ty tm g pts",
+        }
+        missing = set(columns[path.name].split()) - set(table.schema.names)
+        if missing:
+            raise ValueError("missing columns: " + ", ".join(sorted(missing)))
         return
     with gzip.open(path, "rt", encoding="utf-8") as f:
         obj = json.load(f)
@@ -78,6 +88,13 @@ def main():
             except (OSError, EOFError, ValueError, KeyError, IndexError, TypeError, AttributeError) as exc:
                 print(f"Invalid {name}: {exc}")
                 failed = True
+    keys = list((ROOT / "cache/ask/pbp").glob("*.keys.npy"))
+    for key in keys:
+        for suffix in ("rows.npy", "bpm.npy"):
+            name = f"cache/ask/pbp/{key.name[:4]}.{suffix}"
+            if not present(name):
+                print(f"Incomplete play-by-play: {key.name} requires {name}")
+                failed = True
     if failed:
         print("Live mode is not ready. See docs/DATA.md to supply files or rebuild.")
         return 1
@@ -85,7 +102,7 @@ def main():
     for name in OPTIONAL:
         if not present(name):
             print("Optional, not installed:", name)
-    if not any((ROOT / "cache/ask/pbp").glob("*.keys.npy")):
+    if not keys:
         print("Optional, not installed: play-by-play tables (cache/ask/pbp/)")
     return 0
 
