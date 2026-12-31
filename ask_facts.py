@@ -29,7 +29,7 @@ def table(path, tid, ttl=None):
     try:
         h = data.bref(path, ttl).replace("<!--", "").replace("-->", "")
     except Exception as e:
-        if getattr(e, "code", None) in (401, 403, 429):
+        if isinstance(e, RuntimeError) or getattr(e, "code", None) in (401, 403, 429):
             raise  # Do not continue requesting pages after denial or throttling.
         print("skipped", path, repr(e), file=sys.stderr)
         return

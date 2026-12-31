@@ -65,11 +65,11 @@ def _segment(rng, guard, minutes, duration):
 
 def _player(rng, guard):
     if guard:
-        bio = dict(name='Eli Mercer', pos='PG', height='6′ 3″', weight='192 lb', dob='6/8/2004', draft='2024, pick 7')
+        bio = dict(name='Eli Mercer', pos='PG', height='6′ 3″', weight='192 lb', dob='8/6/2004', draft='2024, pick 7')
         team, year = 'HBR', 2024
         exits = {4: ('inj', 'Left with a sprained ankle', 11), 5: ('pull', 'Minutes limit', 19)}
     else:
-        bio = dict(name='Jonas Vale', pos='PF', height='6′ 9″', weight='235 lb', dob='3/15/2005', draft='2025, pick 4')
+        bio = dict(name='Jonas Vale', pos='PF', height='6′ 9″', weight='235 lb', dob='15/3/2005', draft='2025, pick 4')
         team, year = 'SUM', 2025
         exits = {12: ('pull', 'Foul trouble', 21)}
     bio.update(id=team, last=bio['name'].split()[-1], honors=[])

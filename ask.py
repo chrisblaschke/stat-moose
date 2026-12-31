@@ -39,6 +39,11 @@ MOVED = {3: [(2003, 2004, "east")], 4: [(1971, 1980, "west")], 8: [(1971, 1978, 
 FACTS = {"who": "pid bigint,s smallint,tid int,nums varchar[],pos varchar", "bio": "pid bigint,ht smallint,wt smallint,born date,country varchar,college varchar,dy smallint,dr smallint,dp smallint,hand varchar,state varchar,town varchar,hs varchar,undrafted boolean", "gameinfo": "gid int,ot tinyint,tip smallint,et smallint,att int,arena varchar,city varchar"}  # ask_facts.py
 
 
+def player_game_keys(pids, gids):
+    """Match build_pbp's (player, signed game ID) order, including negative correction IDs."""
+    return (pids.astype(np.int64) << 32) | (gids.astype(np.int64) + (1 << 31))
+
+
 class Store:
     """The tables, held in memory and reloaded when the nightly files change."""
     def __init__(self):
@@ -76,7 +81,7 @@ class Store:
             for f in sorted((DIR / "pbp").glob("*.keys.npy")):
                 y = int(f.name[:4])
                 k, r = np.load(f), np.load(DIR / "pbp" / f"{y}.rows.npy", mmap_mode="r")
-                self.keys[y], self.rows[y], self.bpm[y] = k[:, 1].astype(np.int64) << 32 | k[:, 0], r, np.load(DIR / "pbp" / f"{y}.bpm.npy")
+                self.keys[y], self.rows[y], self.bpm[y] = player_game_keys(k[:, 1], k[:, 0]), r, np.load(DIR / "pbp" / f"{y}.bpm.npy")
                 t = pa.table([k[:, 0], k[:, 1], r[:, 2 * SEC] > 0, r[:, NS], r[:, SEC + NS], r[:, SEC + NS + 1], *(np.asarray(r[:, i], np.int32) + r[:, SEC + i] for i in COURT), *(np.asarray(r[:, SEC + i]) for i in range(NS))], names=["gid", "pid", "ok", "s0", "s1", "gs", "a", "b", "c", "d", *("g" + x for x in STATS)])
                 c.register("t", t)
                 # ESPN's plays leave out some baskets. Where they don't add up to the final score, m0 and m1 hold what they miss with him on and off the floor, by the box score's plus/minus: official() in static/app.js, game by game. Null when no plus/minus was kept.
@@ -201,7 +206,7 @@ class Store:
         """Season rows for these player-games, ready to add up: (row numbers, which inputs were found)."""
         if y not in self.keys:
             return None, None
-        want = pids.astype(np.int64) << 32 | gids.astype(np.int64)
+        want = player_game_keys(pids, gids)
         i = np.searchsorted(self.keys[y], want).clip(0, len(self.keys[y]) - 1)
         return i, self.keys[y][i] == want
 
@@ -3295,22 +3300,47 @@ def check(q):
     num = lambda v, a, b: isinstance(v, (int, float)) and not isinstance(v, bool) and a <= v <= b
     i = lambda v, a, b: isinstance(v, int) and num(v, a, b)
     pair = lambda v, a, b: isinstance(v, list) and len(v) == 2 and all(i(x, a, b) for x in v)
-    cond = lambda c: isinstance(c, dict) and (c.get("k") == "any" and all(c2["k"] != "any" for a in alts(c.get("alts"), 1) for c2 in a["conds"]) or c.get("k") in {*LINE, "win", "dbl", *STAT} and c.get("op") in (">=", ">", "<", "<=", "=") and (num(c.get("v"), -100, 100000) or isinstance(c.get("v"), str) and {c["k"], c["v"]} <= set(LIN)))
 
-    def alts(v, cs=0):
+    def cond(c):
+        if not isinstance(c, dict) or not isinstance(c.get("k"), str) or c["k"] not in {*LINE, "win", *STAT}:
+            return False
+        v = c.get("v")
+        return c.get("op") in (">=", ">", "<", "<=", "=") and (
+            num(v, -100, 100000) or isinstance(v, str) and c["k"] in LIN and v in LIN
+        )
+
+    def game_conds(items, *, nested=False):
+        if not isinstance(items, list) or len(items) > 8:
+            raise Unsure("I couldn’t read those game conditions.")
+        checked = []
+        for c in items:
+            if not nested and isinstance(c, dict) and c.get("k") == "any":
+                checked.append({"k": "any", "op": "=", "v": 1, "alts": alts(c.get("alts"), allow_conds=True)})
+            elif cond(c) and c["k"] in {*LINE, "win"}:
+                checked.append(c)
+            else:
+                raise Unsure("I couldn’t read that game condition.")
+        return checked
+
+    def alts(v, *, allow_conds=False):
         """The parts of an "or" or an "except", each checked like a small query of its own."""
         if not isinstance(v, list) or not 1 <= len(v) <= 8 or not all(isinstance(a, dict) and a for a in v):
             raise Unsure("I couldn’t read that “or”.", ["either or"])
+        allowed = {*F.KEYS, *F.OTHER} - {"any", "not"}
+        if allow_conds:
+            allowed.add("conds")
         out = []
         for a in v:
-            if odd := [k for k in a if k not in F.KEYS and k not in F.OTHER and k != "conds" or k in ("any", "not")]:
+            if odd := [k for k in a if k not in allowed]:
                 raise Unsure(f"I can’t use {SETTING.get(odd[0], 'that')} as one side of an “or” or “except”.", [SETTING.get(odd[0], str(odd[0])[:30])])
-            z = {k: F.clean(k, x, S.known) if k in F.KEYS else x for k, x in a.items() if x not in (None, [])}
-            if not all(k in F.KEYS or k == "conds" or k in ("home", "win", "start", "xmas") and x in (0, 1) or k == "opp" and x in ("east", "west") or k in rules and rules[k](x) for k, x in z.items()):
+            z = {k: F.clean(k, x, S.known) if k in F.KEYS else x for k, x in a.items() if k != "conds" and x not in (None, [])}
+            if not all(k in F.KEYS or k in ("home", "win", "start", "xmas") and x in (0, 1) or k == "opp" and x in ("east", "west") or k in rules and rules[k](x) for k, x in z.items()):
                 raise Unsure("I couldn’t read that “or”.", ["either or"])
-            out.append({**z, "conds": z.get("conds", [])} if cs else {k: x for k, x in z.items() if k != "conds"})
+            if allow_conds:
+                z["conds"] = game_conds(a.get("conds", []), nested=True)
+            out.append(z)
         return out
-    rules = {**SUBJECTS, "metrics": lambda v: isinstance(v, list) and len(v) <= 8 and all(k in STAT or q["kind"] == "onoff" and k in RATING for k in v), "conds": lambda v: isinstance(v, list) and len(v) <= 8 and all(cond(c) and c["k"] in {*LINE, "win", "any"} for c in v), "having": lambda v: isinstance(v, list) and len(v) <= 6 and all(isinstance(c, dict) and (c.get("k") in TEAM_RANK or c.get("k") in TEAM_BOX) and c.get("op") in CMP and set(c) <= {"k", "op", "v", "home", "vs", "than"} and c.get("home", 0) in (0, 1) and c.get("vs", 0) in (0, 1) and (c["than"] in ({"home": 0}, {"home": 1}) if "than" in c else num(c.get("v"), -100, 100000)) for c in v) if q["kind"] == "teams" else isinstance(v, list) and len(v) <= 6 and all(map(cond, v)) and all(c.get("sum", 1) == 1 and (not c.get("sum") or c["k"] in LIN) for c in v),
+    rules = {**SUBJECTS, "metrics": lambda v: isinstance(v, list) and len(v) <= 8 and all(k in STAT or q["kind"] == "onoff" and k in RATING for k in v), "having": lambda v: isinstance(v, list) and len(v) <= 6 and all(isinstance(c, dict) and (c.get("k") in TEAM_RANK or c.get("k") in TEAM_BOX) and c.get("op") in CMP and set(c) <= {"k", "op", "v", "home", "vs", "than"} and c.get("home", 0) in (0, 1) and c.get("vs", 0) in (0, 1) and (c["than"] in ({"home": 0}, {"home": 1}) if "than" in c else num(c.get("v"), -100, 100000)) for c in v) if q["kind"] == "teams" else isinstance(v, list) and len(v) <= 6 and all(map(cond, v)) and all(c.get("sum", 1) == 1 and (not c.get("sum") or c["k"] in LIN) for c in v),
              "quals": lambda v: isinstance(v, list) and len(v) <= 4 and all(isinstance(c, dict) and c.get("k") in {"gp", "min", "att", "made", *LIN} and num(c.get("v"), 0, 100000) and c.get("per", 0) in (0, 1) for c in v),
              "each": lambda v: isinstance(v, list) and len(v) == len(q.get("players") or []) and all(isinstance(e, dict) and len(e) == 1 and next(iter(e)) in ("seasons", "nth", "age", "dates") and rules[next(iter(e))](next(iter(e.values()))) for e in v),
              "part": lambda v: isinstance(v, list) and len(v) == 2 and v[0] in ("before", "after", "since") and v[1] in ("asb", "xmas"), "lead": lambda v: isinstance(v, list) and len(v) == 3 and v[0] in ("trail", "ahead") and i(v[1], 1, 70) and i(v[2], 0, 3), "show": lambda v: v in ("opp", "dates"), "whats": lambda v: isinstance(v, list) and 1 <= len(v) <= 8 and all(isinstance(x, str) and x in HONORS and x != "awards" for x in v),
@@ -3322,6 +3352,8 @@ def check(q):
              "date": lambda v: isinstance(v, str) and re.fullmatch(r"(19|20)\d\d-(0[1-9]|1[0-2])-([0-2]\d|3[01])", v), "what": lambda v: v in (("scores", "next", "last", "game", "schedule") if q["kind"] == "live" else (*ABOUT, *HONORS)), "min": lambda v: i(v, 1, 50), "run": lambda v: i(v, 2, 20), "also": lambda v: v in HONORS and v != "awards",
              "shot": lambda v: isinstance(v, dict) and v and all(k in ("kind", "x", "corner", "three", "ast", "lo", "hi", "paint", "far") for k in v) and v.get("kind", "step") in SHOTNAME and v.get("x", "oop") == "oop" and all(i(v.get(k, 0), 0, 99) for k in ("corner", "three", "ast", "lo", "hi", "paint", "far"))}
     flags = {"career", "home", "win", "start", "clutch", "inj", "pull", "blow", "xmas", "cnt", "low", "now", "pre", "bare", "guess", "one", "most", "list", "fewest", "vs", "sweep", "whole"}
+    if any(k in q and not isinstance(q[k], list) for k in ("any", "not", "conds")):
+        raise Unsure("I couldn’t read those game conditions.")
     if any(a.get("conds") for a in q.get("any") or [] if isinstance(a, dict)):  # an "or" about what he did in the game is a condition like any other
         q = {**q, "conds": [*q.get("conds", []), {"k": "any", "op": "=", "v": 1, "alts": q["any"]}]}
         q.pop("any")
@@ -3331,8 +3363,8 @@ def check(q):
         if k in ("any", "not"):
             if v:
                 out[k] = alts(v)
-        elif k == "conds" and rules[k](v):
-            out[k] = [{**c, "alts": alts(c["alts"], 1)} if c["k"] == "any" else c for c in v if (c["k"], c["op"], c["v"]) != ("min", ">=", 0)]  # 0 or more minutes is every game
+        elif k == "conds":
+            out[k] = [c for c in game_conds(v) if (c["k"], c["op"], c["v"]) != ("min", ">=", 0)]  # 0 or more minutes is every game
         elif k in F.KEYS:
             out[k] = F.clean(k, v, S.known)
         elif k in rules and rules[k](v):
@@ -3768,10 +3800,10 @@ def api_players(q: str):
 def guarded(**kw):
     try:
         return answer(**kw)
-    except Exception as e:
+    except Exception:
         import traceback
         traceback.print_exc()
-        return {"ok": False, "text": kw.get("text", ""), "sentence": "Something went wrong working that out. Try wording it another way.", "words": [], "suggestions": [{"t": z, "ask": z} for z in STARTERS[:3]], "error": repr(e)[:200], "ms": 0}
+        return {"ok": False, "text": kw.get("text", ""), "sentence": "Something went wrong working that out. Try wording it another way.", "words": [], "suggestions": [{"t": z, "ask": z} for z in STARTERS[:3]], "ms": 0}
 
 
 def keep_fresh():
@@ -3789,7 +3821,6 @@ def keep_fresh():
         time.sleep(900)
 
 
-@router.on_event("startup")
 def start():
     if not os.environ.get("ASK_NO_REFRESH"):
         threading.Thread(target=keep_fresh, daemon=True).start()

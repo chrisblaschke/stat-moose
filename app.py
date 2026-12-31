@@ -12,6 +12,7 @@ import ask, bref, engine, espn, fast, reasons, sports
 async def lifespan(_):
     fast.start_pool()
     try:
+        ask.start()
         yield
     finally:
         fast.stop_pool()
