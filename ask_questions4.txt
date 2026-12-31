@@ -1,0 +1,33 @@
+# Fourth set, also written blind, after the third one's misses were fixed.
+cooper flagg vs luka doncic first 50 games per 100 => "kind":"compare","p":["Cooper Flagg","Luka Doncic"],"first":50,"basis":"100"
+who's leading the league in 3 pointers made => "kind":"leaders","m":["f3"],"seasons":[2027,2027]
+most 40 point games in a season => "kind":"leaders","c":[["pts",">=",40]],"cnt":1,"per":"season"
+lebron playoff triple doubles => "kind":"count","p":["LeBron James"],"c":[["dbl",">=",3]],"ty":3
+tyrese maxey road ppg this year => "kind":"stat","p":["Tyrese Maxey"],"m":["pts"],"home":0,"seasons":[2027,2027]
+steph curry career 3pt percentage in the playoffs => "kind":"stat","p":["Stephen Curry"],"m":["f3p"],"ty":3
+knicks best defenders by defensive rating => "kind":"leaders","m":["drt"],"low":1,"team":18
+wembanyama 5 block games => "kind":"count","p":["wemby"],"c":[["blk",">=",5]]
+wemby 5x5 games => "kind":"count","p":["wemby"],"c":[["pts",">=",5],["reb",">=",5],["ast",">=",5],["stl",">=",5],["blk",">=",5]]
+rockets points allowed this season => "kind":"team","team":10,"m":["pts"],"seasons":[2027,2027]
+how did flagg play on christmas => "kind":"stat","p":["Cooper Flagg"],"xmas":1
+jayson tatum rebounds per 36 by season => "kind":"stat","p":["Jayson Tatum"],"m":["reb"],"basis":"36","by":"season"
+derrick white blocks last 25 games => "kind":"stat","p":["Derrick White"],"m":["blk"],"last":25
+most assists by a rookie this season => "kind":"leaders","m":["ast"],"nth":[1,1],"seasons":[2027,2027],"agg":"total"
+damian lillard shots over 30 feet 2019-20 => "kind":"stat","p":["Damian Lillard"],"shot":{"lo":30},"seasons":[2020,2020]
+kd pull up 2s => "kind":"stat","p":["Kevin Durant"],"shot":{"kind":"pull","three":0}
+suns 3 point percentage leaders => "kind":"leaders","m":["f3p"],"team":21
+iverson vs kobe head to head in 2001 => "kind":"h2h","p":["Allen Iverson","Kobe Bryant"],"seasons":[2001,2001]
+nba finals scoring leaders 2023 => "kind":"leaders","m":["pts"],"ty":3,"rnd":4,"seasons":[2023,2023]
+curry without klay => "kind":"stat","p":["Stephen Curry"],"wo":"Klay Thompson"
+how many times did mj score 50 in the playoffs => "kind":"count","p":["Michael Jordan"],"c":[["pts",">=",50]],"ty":3
+flagg first quarter points per game => "kind":"stat","p":["Cooper Flagg"],"m":["pts"],"qs":[1]
+best 4th quarter scorers => "kind":"leaders","m":["pts"],"qs":[4]
+clutch scoring leaders this season => "kind":"leaders","m":["pts"],"clutch":1,"seasons":[2027,2027],"agg":"total"
+harden 2017-18 vs luka 2023-24 => "kind":"compare","p":["James Harden","Luka Doncic"],"each":[{"seasons":[2018,2018]},{"seasons":[2024,2024]}]
+bam adebayo 83 point game => "kind":"count","p":["Bam Adebayo"],"c":[["pts",">=",83]]
+lakers longest win streak since 2000 => "kind":"streak","team":13,"c":[["win","=",1]],"seasons":[2000,2027]
+games with 20 rebounds this season => "kind":"find","c":[["reb",">=",20]],"seasons":[2027,2027]
+who has the highest net rating this season => "kind":"leaders","m":["on"],"seasons":[2027,2027]
+flagg minutes per game => "kind":"stat","p":["Cooper Flagg"],"m":["min"]
+dončić triple doubles in losses => "kind":"count","p":["Luka Doncic"],"c":[["dbl",">=",3]],"win":0
+is wemby taller than kd => NO

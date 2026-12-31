@@ -1,0 +1,14 @@
+[project]
+name = "stat-moose"
+version = "0.1.0"
+description = "Ask sports questions and compare players over matching stretches of their careers"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "beautifulsoup4",
+    "lxml",
+    "duckdb>=2.0.1",
+    "numpy>=2.5.5",
+    "pyarrow>=27.0.0",
+]

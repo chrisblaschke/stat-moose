@@ -1,0 +1,65 @@
+# Second set, written after the grammar was tuned on the first one.
+What is Cooper Flagg averaging this month? => "kind":"stat","p":["Cooper Flagg"],"dates":["2026-12-01","2026-12-28"]
+Luka Doncic stats in his last 15 road games => "kind":"stat","p":["Luka Doncic"],"last":15,"home":0
+Victor Wembanyama points rebounds blocks 2025-26 => "kind":"stat","p":["wemby"],"m":["pts","reb","blk"],"seasons":[2026,2026]
+how many 3 pointers did steph curry make in 2015-16 => "kind":"stat","p":["Stephen Curry"],"m":["f3"],"seasons":[2016,2016],"agg":"total"
+Nikola Jokic vs Joel Embiid stats this season => "kind":"compare","p":["Nikola Jokic","Joel Embiid"],"seasons":[2027,2027]
+Did LeBron ever score 60? => "kind":"count","p":["LeBron James"],"c":[["pts",">=",60]],"career":1
+Kobe Bryant 60 point games list => "kind":"count","p":["Kobe Bryant"],"c":[["pts",">=",60]]
+most rebounds by a player in a game this year => "kind":"best","m":["reb"],"seasons":[2027,2027]
+who averages the most assists on the Nuggets => "kind":"leaders","m":["ast"],"team":7
+Tyrese Maxey field goal percentage in the 4th quarter => "kind":"stat","p":["Tyrese Maxey"],"m":["fgp"],"qs":[4]
+Damian Lillard overtime points => "kind":"stat","p":["Damian Lillard"],"m":["pts"],"qs":[5]
+Jimmy Butler playoff stats 2022-23 vs the Celtics => "kind":"stat","p":["Jimmy Butler"],"ty":3,"seasons":[2023,2023],"opp":[2]
+Trae Young games with 30 points and 10 assists => "kind":"count","p":["Trae Young"],"c":[["pts",">=",30],["ast",">=",10]]
+Zion Williamson points in the paint => "kind":"stat","p":["Zion Williamson"],"shot":{"paint":1,"three":0},"smetric":"pts"
+Anthony Edwards dunks 2023-24 => "kind":"stat","p":["Anthony Edwards"],"shot":{"kind":"dunk"},"seasons":[2024,2024]
+Kevin Durant mid range percentage last 3 seasons => "kind":"stat","p":["Kevin Durant"],"shot":{"lo":10,"three":0},"smetric":"pct","seasons":[2025,2027]
+top 10 in steals per game => "kind":"leaders","m":["stl"],"limit":10
+league leaders in blocks 2024-25 => "kind":"leaders","m":["blk"],"seasons":[2025,2025]
+best free throw shooters this season => "kind":"leaders","m":["ftp"],"seasons":[2027,2027]
+worst 3 point shooters this season minimum 5 attempts per game => "kind":"leaders","m":["f3p"],"low":1,"quals":[{"k":"att","v":5,"per":1}],"seasons":[2027,2027]
+Shai Gilgeous-Alexander 30 point streak => "kind":"streak","p":["sga"],"c":[["pts",">=",30]]
+how many straight games has shai scored 20 => "kind":"streak","p":["sga"],"c":[["pts",">=",20]]
+Celtics longest losing streak 2025-26 => "kind":"streak","team":2,"c":[["win","=",0]],"seasons":[2026,2026]
+when did flagg last have a double double => "kind":"find","p":["Cooper Flagg"],"c":[["dbl",">=",2]],"order":"last"
+last time luka scored under 15 => "kind":"find","p":["Luka Doncic"],"c":[["pts","<",15]],"order":"last"
+flagg's 10 most recent games => "kind":"stat","p":["Cooper Flagg"],"last":10
+Luka and Flagg per 100 possessions => "kind":"compare","p":["Luka Doncic","Cooper Flagg"],"basis":"100"
+is flagg or wemby better at the free throw line => "kind":"compare","p":["Cooper Flagg","wemby"],"m":["ftp"]
+flagg vs luka through 50 games => "kind":"compare","p":["Cooper Flagg","Luka Doncic"],"first":50
+flagg vs luka first 99 career games excluding garbage time and injury exits => "kind":"compare","p":["Cooper Flagg","Luka Doncic"],"first":99,"garb":1,"inj":1
+career triple doubles leaders => "kind":"leaders","c":[["dbl",">=",3]],"cnt":1,"career":1
+most 3s in a season => "kind":"leaders","m":["f3"],"per":"season","agg":"total"
+most points in a playoff game => "kind":"best","m":["pts"],"ty":3
+highest scoring game of the season => "kind":"best","m":["pts"],"seasons":[2027,2027]
+Jokic average when Jamal Murray is out => "kind":"stat","p":["Nikola Jokic"],"wo":"Jamal Murray"
+Mavericks record when Flagg scores 30 => "kind":"stat","p":["Cooper Flagg"],"m":["rec"],"team":6,"c":[["pts",">=",30]]
+Mavericks record against the West => "kind":"team","team":6,"m":["rec"],"opp":[3,6,7,9,10,12,13,16,21,22,23,24,25,26,29]
+Warriors record in 2015-16 => "kind":"team","team":9,"m":["rec"],"seasons":[2016,2016]
+kawhi leonard steals per game by season => "kind":"stat","p":["Kawhi Leonard"],"m":["stl"],"by":"season"
+Flagg shooting splits last 5 games => "kind":"stat","p":["Cooper Flagg"],"m":["fgp"],"last":5
+Bam Adebayo most points in a half => "kind":"best","p":["Bam Adebayo"],"m":["pts"],"unit":"half"
+luka 20 point quarters => "kind":"count","p":["Luka Doncic"],"c":[["pts",">=",20]],"unit":"quarter"
+Paul George before age 25 stats => "kind":"stat","p":["Paul George"],"age":[0,24]
+luka assists in games he scored 40 or more => "kind":"stat","p":["Luka Doncic"],"m":["ast"],"c":[["pts",">=",40]]
+flagg blocks per 36 minutes vs luka blocks per 36 minutes => "kind":"compare","p":["Cooper Flagg","Luka Doncic"],"m":["blk"],"basis":"36"
+Tatum on less than 2 days rest => "kind":"stat","p":["Jayson Tatum"],"rest":[0,1]
+giannis triple doubles since 2020 => "kind":"count","p":["Giannis Antetokounmpo"],"c":[["dbl",">=",3]],"seasons":[2020,2027]
+number of 20 rebound games this season => "kind":"find","c":[["reb",">=",20]],"seasons":[2027,2027]
+Luka's true shooting in wins vs losses => "kind":"stat","p":["Luka Doncic"],"m":["ts"],"by":"win"
+Larry Bird vs Magic Johnson career stats => "kind":"compare","p":["Larry Bird","Magic Johnson"],"career":1
+Rudy Gobert defensive rating => "kind":"stat","p":["Rudy Gobert"],"m":["drt"]
+who has the highest usage this season => "kind":"leaders","m":["usg"],"seasons":[2027,2027]
+who shot the best from three last year => "kind":"leaders","m":["f3p"],"seasons":[2026,2026]
+Klay Thompson corner threes attempted 2018-19 => "kind":"stat","p":["Klay Thompson"],"shot":{"corner":1,"three":1},"smetric":"att","seasons":[2019,2019]
+lebron 27 7 7 games => "kind":"count","p":["LeBron James"],"c":[["pts",">=",27],["reb",">=",7],["ast",">=",7]]
+flagg close game stats => "kind":"stat","p":["Cooper Flagg"],"margin":[0,5]
+steph curry stats off the bench => "kind":"stat","p":["Stephen Curry"],"start":0
+nba leaders in minutes => "kind":"leaders","m":["min"]
+flagg 2nd half points vs 1st half points => NO
+who won the 2016 mvp => "kind":"honor","what":"mvp","seasons":[2016,2016]
+how tall is wemby => "kind":"about","p":["wemby"],"what":"height"
+Luka stats with referee Tony Brothers => NO
+best duo in the nba => NO
+flagg stats when guarded by lebron => NO

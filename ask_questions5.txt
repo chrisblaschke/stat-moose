@@ -1,0 +1,42 @@
+# Round 2, NBA: dates that mean "as of", and harmless or harmful connecting words. Frozen before any of the code was written. Today is 2026-12-28.
+nba standings today => "kind":"teams","rank":"rec","asof":"2026-12-28","seasons":[2027,2027]
+nba standings as of december 1 => "kind":"teams","rank":"rec","asof":"2026-12-01","seasons":[2027,2027]
+west standings on christmas 2025 => "kind":"teams","rank":"rec","side":"west","asof":"2025-12-25","seasons":[2026,2026]
+nba standings right now => "kind":"teams","rank":"rec","seasons":[2027,2027]
+who had the best record on january 1 2025 => "kind":"teams","rank":"rec","asof":"2025-01-01","seasons":[2025,2025]
+mavs record on december 10 => "kind":"team","team":6,"m":["rec"],"asof":"2026-12-10","seasons":[2027,2027]
+celtics record as of thanksgiving => NO thanksgiving
+scoring leaders as of december 15 => "kind":"leaders","m":["pts"],"asof":"2026-12-15","seasons":[2027,2027]
+who leads the nba in assists today => "kind":"leaders","m":["ast"],"asof":"2026-12-28","seasons":[2027,2027]
+luka ppg right now => "kind":"stat","p":["Luka Doncic"],"m":["pts"],"seasons":[2027,2027]
+flagg ppg through december 10 => "kind":"stat","p":["Cooper Flagg"],"m":["pts"],"asof":"2026-12-10","seasons":[2027,2027]
+luka stats on december 10 => "kind":"stat","p":["Luka Doncic"],"dates":["2026-12-10","2026-12-10"]
+who scored the most points last night => "kind":"leaders","m":["pts"],"dates":["2026-12-27","2026-12-27"],"agg":"total"
+how many triple doubles does jokic have now => "kind":"count","p":["Nikola Jokic"],"c":[["dbl",">=",3]]
+luka fg% when hoisting 10+ threes => "kind":"stat","p":["Luka Doncic"],"m":["fgp"],"c":[["f3a",">=",10]]
+kobe ppg when taking 30+ shots => "kind":"stat","p":["Kobe Bryant"],"m":["pts"],"c":[["fga",">=",30]]
+flagg games where he racked up 10+ rebounds => "kind":"count","p":["Cooper Flagg"],"c":[["reb",">=",10]]
+jokic record when dishing out 15+ assists => "kind":"stat","p":["Nikola Jokic"],"m":["rec"],"c":[["ast",">=",15]]
+how often does curry knock down 8+ threes => "kind":"count","p":["Stephen Curry"],"c":[["f3",">=",8]]
+embiid games collecting 15+ rebounds => "kind":"count","p":["Joel Embiid"],"c":[["reb",">=",15]]
+lebron ppg while logging 40+ minutes => "kind":"stat","p":["LeBron James"],"m":["pts"],"mins":[40,99]
+shai games in which he notched 40+ points => "kind":"count","p":["Shai Gilgeous-Alexander"],"c":[["pts",">=",40]]
+honestly how good is flagg from three => "kind":"stat","p":["Cooper Flagg"],"m":["f3p"]
+luka numbers when jacking up 30+ shots => "kind":"stat","p":["Luka Doncic"],"c":[["fga",">=",30]]
+50 point explosions by damian lillard => "kind":"count","p":["Damian Lillard"],"c":[["pts",">=",50]]
+westbrook triple doubles where he snagged 20+ boards => "kind":"count","p":["Russell Westbrook"],"c":[["dbl",">=",3],["reb",">=",20]]
+giannis nights with 40+ points => "kind":"count","p":["Giannis Antetokounmpo"],"c":[["pts",">=",40]]
+kd ppg when attempting fewer than 10 shots => "kind":"stat","p":["Kevin Durant"],"m":["pts"],"c":[["fga","<",10]]
+harden games coughing up 8+ turnovers => "kind":"count","p":["James Harden"],"c":[["tov",">=",8]]
+anthony davis games swatting 5+ shots => "kind":"count","p":["Anthony Davis"],"c":[["blk",">=",5]]
+luka ppg when guarded by 2+ defenders => NO
+curry ppg when missing 10+ threes => NO
+kobe ppg when taking 30+ contested shots => NO
+flagg ppg wearing number 32 => NO
+luka ppg when trailing by 10+ points => NO
+lebron ppg when sitting 20+ minutes => NO
+tatum ppg when teammates score 100+ points => NO
+giannis ppg when opponents score 120+ points => NO
+curry 3p% on wide open threes => NO
+luka ppg when conceding 30+ points => NO
+embiid ppg when needing 30+ shots => NO

@@ -1,0 +1,124 @@
+# 120 fresh questions, half NBA and half other sports, about a fifth of which must be refused. Written and committed before the rules or the model read any of them.
+# Same notation as ask_questions.txt. NBA stats and other-sport stats use each parser's own keys. "||" separates readings that are equally right. ">" follows on from the line before. NO = must refuse. Today is 2026-12-28.
+# ----- NBA -----
+hey how many boards did jokic grab a night back in 2022-23 => "kind":"stat","p":["Nikola Jokic"],"m":["reb"],"seasons":[2023,2023]
+in games luka doncic dropped at least 35, how many assists did he average => "kind":"stat","p":["Luka Doncic"],"m":["ast"],"c":[["pts",">=",35]]
+kyrie irving free throw pct in the fourth quarter of playoff games => "kind":"stat","p":["Kyrie Irving"],"m":["ftp"],"qs":[4],"ty":3
+games this season where cade cunningham had 10 or more dimes and no more than 2 turnovers => "kind":"count","p":["Cade Cunningham"],"c":[["ast",">=",10],["tov","<=",2]],"seasons":[2027,2027]
+who's blocked the most shots this year => "kind":"leaders","m":["blk"],"agg":"total","seasons":[2027,2027]
+anthony edwards numbers in losses on the road last season => "kind":"stat","p":["Anthony Edwards"],"win":0,"home":0,"seasons":[2026,2026]
+devin booker scoring average against the lakers, playoffs only => "kind":"stat","p":["Devin Booker"],"m":["pts"],"opp":[13],"ty":3
+longest run of games with at least one steal by chris paul => "kind":"streak","p":["Chris Paul"],"c":[["stl",">=",1]]
+compare haliburton and brunson, assists per 36, last season => "kind":"compare","p":["Tyrese Haliburton","Jalen Brunson"],"m":["ast"],"basis":"36","seasons":[2026,2026]
+how'd donovan mitchell do in his first 10 games with the cavs => "kind":"stat","p":["Donovan Mitchell"],"first":10,"team":5
+did dirk ever have a 50 point playoff game => "kind":"count","p":["Dirk Nowitzki"],"c":[["pts",">=",50]],"ty":3
+lowest scoring game of kevin durant's career when he played 30 plus minutes => "kind":"best","p":["Kevin Durant"],"m":["pts"],"low":1,"mins":[30,99]
+top five in steals per game 2011-12 => "kind":"leaders","m":["stl"],"limit":5,"seasons":[2012,2012]
+who led the spurs in rebounding in 2013-14 => "kind":"leaders","m":["reb"],"team":24,"seasons":[2014,2014]
+jalen brunson stats when josh hart is out => "kind":"stat","p":["Jalen Brunson"],"wo":"Josh Hart"
+how did the thunder do on the road in 2024-25 => "kind":"team","team":25,"m":["rec"],"home":0,"seasons":[2025,2025]
+which team gave up the fewest points last season => "kind":"teams","rank":"allow","low":1,"seasons":[2026,2026] || "kind":"teams","rank":"allow","low":1,"agg":"total","seasons":[2026,2026]
+shaq free throws attempted per game 1999-00 => "kind":"stat","p":["Shaquille O'Neal"],"m":["fta"],"seasons":[2000,2000]
+ray allen corner threes made with miami => "kind":"stat","p":["Ray Allen"],"shot":{"corner":1,"three":1},"team":14 || "kind":"stat","p":["Ray Allen"],"shot":{"corner":1,"three":1},"team":14,"agg":"total"
+how many dunks did blake griffin throw down in 2010-11 => "kind":"stat","p":["Blake Griffin"],"shot":{"kind":"dunk"},"agg":"total","seasons":[2011,2011]
+steph's percentage on shots from 28 feet and out this season => "kind":"stat","p":["Stephen Curry"],"shot":{"lo":28},"smetric":"pct","seasons":[2027,2027]
+harden's 2nd most points in a game => "kind":"best","p":["James Harden"],"m":["pts"],"pos":2
+kawhi stats on the second night of a back to back 2023-24 => "kind":"stat","p":["Kawhi Leonard"],"rest":[0,0],"seasons":[2024,2024]
+luka vs sga, who shoots more free throws this season => "kind":"compare","p":["Luka Doncic","sga"],"m":["fta"],"seasons":[2027,2027]
+zion in games decided by 3 points or fewer => "kind":"stat","p":["Zion Williamson"],"margin":[0,3]
+bulls record in 1995-96 at home => "kind":"team","team":4,"m":["rec"],"home":1,"seasons":[1996,1996]
+whats chet holmgren's height => "kind":"about","p":["Chet Holmgren"],"what":"height"
+how many dpoys has rudy gobert got => "kind":"about","p":["Rudy Gobert"],"what":"dpoy"
+who won sixth man of the year in 2019 => "kind":"honor","what":"smoy","seasons":[2019,2019]
+celtics net rating with jaylen brown off the floor last season => "kind":"onoff","p":["Jaylen Brown"],"m":["net"],"side":"off","seasons":[2026,2026] || "kind":"onoff","p":["Jaylen Brown"],"m":["net"],"side":"off","team":2,"seasons":[2026,2026]
+when's the next pistons game => "kind":"live","what":"next","team":8
+first time embiid scored 60 => "kind":"find","p":["Joel Embiid"],"c":[["pts",">=",60]],"order":"first"
+flagg from november 15 to december 15, just the points => "kind":"stat","p":["Cooper Flagg"],"m":["pts"],"dates":["2026-11-15","2026-12-15"]
+lillard's usage as a blazer in 2022-23 => "kind":"stat","p":["Damian Lillard"],"m":["usg"],"team":22,"seasons":[2023,2023]
+how often has tyrese maxey gone for 40+ this season => "kind":"count","p":["Tyrese Maxey"],"c":[["pts",">=",40]],"seasons":[2027,2027]
+most 3s klay ever hit in one quarter => "kind":"best","p":["Klay Thompson"],"m":["f3"],"unit":"quarter"
+how many points per game did kobe put up in january 2006 => "kind":"stat","p":["Kobe Bryant"],"m":["pts"],"dates":["2006-01-01","2006-01-31"]
+give me jaylen brown's splits by month this season => "kind":"stat","p":["Jaylen Brown"],"by":"month","seasons":[2027,2027]
+best free throw percentage this year, min 4 attempts a game => "kind":"leaders","m":["ftp"],"quals":[{"k":"att","v":4,"per":1}],"seasons":[2027,2027]
+who's averaging at least 20 points and 10 rebounds this season => "kind":"leaders","having":[{"k":"pts","op":">=","v":20},{"k":"reb","op":">=","v":10}],"m":["pts"],"seasons":[2027,2027]
+tim duncan double doubles in the finals => "kind":"count","p":["Tim Duncan"],"c":[["dbl",">=",2]],"ty":3,"rnd":4
+clutch points per game leaders last season => "kind":"leaders","m":["pts"],"clutch":1,"agg":"avg","seasons":[2026,2026]
+scottie barnes rebounds this season => "kind":"stat","p":["Scottie Barnes"],"m":["reb"],"seasons":[2027,2027]
+> only in wins => "kind":"stat","p":["Scottie Barnes"],"m":["reb"],"seasons":[2027,2027],"win":1
+> and for brandon ingram? => "kind":"stat","p":["Brandon Ingram"],"m":["reb"],"seasons":[2027,2027],"win":1
+top scorers 2019-20 => "kind":"leaders","m":["pts"],"seasons":[2020,2020]
+> now do steals => "kind":"leaders","m":["stl"],"seasons":[2020,2020]
+> who won mvp that year => "kind":"honor","what":"mvp","seasons":[2020,2020]
+jokic stats in games that tipped off after 9pm => NO
+how many of lebron's dunks were left handed => NO
+sga scoring average in games doris burke called => NO
+kevin durant career ppg not counting his brooklyn years => NO
+steve nash games with more assists than points => NO
+tatum shooting percentage right after a timeout => NO
+how much is jaylen brown getting paid this year => NO
+who's gonna win rookie of the year => NO
+giannis ppg on sundays => NO
+luka ppg in games with a usage rate above 35 => NO
+lakers record when lebron and ad both score 25 => NO
+westbrook's numbers in nationally televised games => NO
+# ----- other sports -----
+how many yards did jared goff throw for in 2023 => "sport":"nfl","kind":"stat","p":["Jared Goff"],"m":["passingYards"],"year":2023,"basis":"total"
+lamar jackson rushing yards a game last season => "sport":"nfl","kind":"stat","p":["Lamar Jackson"],"m":["rushingYards"],"year":2025,"basis":"game"
+games where ja'marr chase had 100+ receiving yards and at least one receiving td in 2024 => "sport":"nfl","kind":"count","p":["Ja'Marr Chase"],"c":[["receivingYards",">=",100],["receivingTouchdowns",">=",1]],"year":2024
+burrow vs herbert passer rating in 2024 => "sport":"nfl","kind":"compare","p":["Joe Burrow","Justin Herbert"],"m":["rating"],"year":2024
+saquon barkley longest streak of 100 yard rushing games => "sport":"nfl","kind":"streak","p":["Saquon Barkley"],"c":[["rushingYards",">=",100]]
+who had the most sacks in the nfl in 2023 => "sport":"nfl","kind":"leaders","m":["sacks"],"year":2023,"basis":"total"
+tyreek hill catches in his last 6 games => "sport":"nfl","kind":"stat","p":["Tyreek Hill"],"m":["receptions"],"last":6
+josh allen picks thrown on the road in 2023 => "sport":"nfl","kind":"stat","p":["Josh Allen"],"m":["interceptions"],"home":0,"year":2023
+mahomes completion percentage in the playoffs => "sport":"nfl","kind":"stat","p":["Patrick Mahomes"],"m":["completion"],"ty":3
+has travis kelce ever caught 3 touchdowns in a game => "sport":"nfl","kind":"count","p":["Travis Kelce"],"c":[["receivingTouchdowns",">=",3]]
+how many rings does peyton manning have => "sport":"nfl","kind":"awards","p":["Peyton Manning"],"award":"title"
+when do the eagles play next => "sport":"nfl","kind":"next","team":"Philadelphia Eagles"
+nfc north standings => "sport":"nfl","kind":"standings","group":"NFC North"
+how many rbis did juan soto have in 2024 => "sport":"mlb","kind":"stat","p":["Juan Soto"],"m":["rbi"],"year":2024,"basis":"total","role":"hitting"
+mookie betts batting avg at home 2023 => "sport":"mlb","kind":"stat","p":["Mookie Betts"],"m":["avg"],"home":1,"year":2023,"role":"hitting"
+paul skenes strikeouts per 9 innings in 2025 => "sport":"mlb","kind":"stat","p":["Paul Skenes"],"m":["strikeOuts"],"basis":"rate","unit":"per 9 innings","year":2025,"role":"pitching"
+francisco lindor games with 2+ homers => "sport":"mlb","kind":"count","p":["Francisco Lindor"],"c":[["homeRuns",">=",2]],"role":"hitting"
+lowest era in baseball in 2022 => "sport":"mlb","kind":"leaders","m":["era"],"low":1,"year":2022,"role":"pitching"
+who stole the most bases in the majors in 2023 => "sport":"mlb","kind":"leaders","m":["stolenBases"],"year":2023,"role":"hitting"
+ohtani whip over his last 5 starts of 2023 => "sport":"mlb","kind":"stat","p":["Shohei Ohtani"],"m":["whip"],"last":5,"year":2023,"role":"pitching"
+who won the world series in 2016 => "sport":"mlb","kind":"awards","award":"title","year":2016
+how many cy youngs does kershaw have => "sport":"mlb","kind":"awards","p":["Clayton Kershaw"],"award":"cy"
+clayton kershaw career strikeouts => "sport":"mlb","kind":"stat","p":["Clayton Kershaw"],"m":["strikeOuts"],"career":1,"role":"pitching"
+pastrnak goals so far this season => "sport":"nhl","kind":"stat","p":["David Pastrnak"],"m":["goals"],"year":2027
+how many shutouts did hellebuyck have in 2023-24 => "sport":"nhl","kind":"stat","p":["Connor Hellebuyck"],"m":["shutouts"],"year":2024,"basis":"total"
+crosby multi point games last season => "sport":"nhl","kind":"count","p":["Sidney Crosby"],"c":[["points",">=",2]],"year":2026
+leon draisaitl power play goals 2022-23 => "sport":"nhl","kind":"stat","p":["Leon Draisaitl"],"m":["powerPlayGoals"],"year":2023
+did the bruins win last night => "sport":"nhl","kind":"game","team":"Boston Bruins","date":"2026-12-27"
+most assists in a single game by cale makar => "sport":"nhl","kind":"best","p":["Cale Makar"],"m":["assists"]
+ionescu threes in wins in 2024 => "sport":"wnba","kind":"stat","p":["Sabrina Ionescu"],"m":["three"],"win":1,"year":2024
+kelsey plum true shooting 2023 => "sport":"wnba","kind":"stat","p":["Kelsey Plum"],"m":["ts"],"year":2023
+how many times did a'ja wilson go for 30 points and 10 boards in 2024 => "sport":"wnba","kind":"count","p":["A'ja Wilson"],"c":[["points",">=",30],["rebounds",">=",10]],"year":2024
+angel reese rebounds per game as a rookie => "sport":"wnba","kind":"stat","p":["Angel Reese"],"m":["rebounds"],"basis":"game","rookie":1
+last time caitlin clark had a triple double => "sport":"wnba","kind":"find","p":["Caitlin Clark"],"c":[["dbl",">=",3]],"order":"last"
+top 3 in wnba assists per game in 2023 => "sport":"wnba","kind":"leaders","m":["assists"],"basis":"game","limit":3,"year":2023
+jayden daniels college passing yards in 2023 => "sport":"cfb","kind":"stat","p":["Jayden Daniels"],"m":["passingYards"],"year":2023
+how many touchdowns did quinn ewers throw in 2023 for texas => "sport":"cfb","kind":"stat","p":["Quinn Ewers"],"m":["passingTouchdowns"],"year":2023,"basis":"total"
+zach edey games with 20 points and 20 rebounds in college => "sport":"ncaam","kind":"count","p":["Zach Edey"],"c":[["points",">=",20],["rebounds",">=",20]]
+cooper flagg steals per game at duke => "sport":"ncaam","kind":"stat","p":["Cooper Flagg"],"m":["steals"],"basis":"game"
+paige bueckers career points at uconn => "sport":"ncaaw","kind":"stat","p":["Paige Bueckers"],"m":["points"],"career":1
+hannah hidalgo steals 2024-25 => "sport":"ncaaw","kind":"stat","p":["Hannah Hidalgo"],"m":["steals"],"year":2025
+how many goals has haaland scored in the premier league this season => "sport":"soccer","kind":"stat","league":"eng.1","p":["Erling Haaland"],"m":["totalGoals"],"year":2026,"basis":"total"
+messi goals and assists per 90 in 2024 => "sport":"soccer","kind":"stat","p":["Lionel Messi"],"m":["totalGoals","goalAssists"],"basis":"rate","unit":"per 90","year":2024
+bukayo saka assists away from home 2023-24 => "sport":"soccer","kind":"stat","p":["Bukayo Saka"],"m":["goalAssists"],"home":0,"year":2023
+top scorers in la liga last season => "sport":"soccer","kind":"leaders","league":"esp.1","m":["totalGoals"],"year":2025
+josh jacobs rushing yards in 2024 => "sport":"nfl","kind":"stat","p":["Josh Jacobs"],"m":["rushingYards"],"year":2024
+> and the year before? => "sport":"nfl","kind":"stat","p":["Josh Jacobs"],"m":["rushingYards"],"year":2023
+caitlin clark assists in 2025 => "sport":"wnba","kind":"stat","p":["Caitlin Clark"],"m":["assists"],"year":2025
+> at home only => "sport":"wnba","kind":"stat","p":["Caitlin Clark"],"m":["assists"],"year":2025,"home":1
+mahomes yards on throws over 20 air yards => NO
+judge home runs in night games => NO
+ohtani ops with two strikes => NO
+mcdavid faceoff wins in overtime => NO
+caitlin clark ppg when aliyah boston sits => NO
+derrick henry yards per carry on turf => NO
+messi goals for barcelona in the champions league => NO
+how much did the dodgers pay ohtani => NO
+who wins the stanley cup this year => NO
+caitlin clark steals in the second half of close games => NO
+justin jefferson receiving yards from sam darnold => NO

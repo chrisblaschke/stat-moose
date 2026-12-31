@@ -1,0 +1,17 @@
+# Local runtime, personal settings and project notes
+cache/
+.venv/
+__pycache__/
+*.py[cod]
+.env*
+.DS_Store
+.t3-history/
+*.db
+*.sqlite*
+
+# Build these locally. Data providers retain their own terms.
+/data/
+/*.csv
+/*.parquet
+/*.json.gz
+/*.part

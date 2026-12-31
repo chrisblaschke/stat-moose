@@ -1,0 +1,78 @@
+# Round 2, other sports. Frozen before any of the code was written. Today is 2026-12-28.
+# Season numbers follow the comparison page: NHL and college basketball by ending year, the rest by starting year.
+mahomes passing yards this season => "sport":"nfl","kind":"stat","p":["Patrick Mahomes"],"m":["passingYards"],"seasons":[2026,2026]
+how many 300 yard games does josh allen have => "sport":"nfl","kind":"count","p":["Josh Allen"],"c":[["passingYards",">=",300]]
+josh allen vs lamar jackson this season => "sport":"nfl","kind":"compare","p":["Josh Allen","Lamar Jackson"],"seasons":[2026,2026]
+most passing yards in a game by joe burrow => "sport":"nfl","kind":"best","p":["Joe Burrow"],"m":["passingYards"]
+lamar jackson rushing yards per game 2019 => "sport":"nfl","kind":"stat","p":["Lamar Jackson"],"m":["rushingYards"],"seasons":[2019,2019]
+derrick henry 100 yard games => "sport":"nfl","kind":"count","p":["Derrick Henry"],"c":[["rushingYards",">=",100]]
+christian mccaffrey total touchdowns 2023 => "sport":"nfl","kind":"stat","p":["Christian McCaffrey"],"m":["scores"],"seasons":[2023,2023],"agg":"total"
+justin jefferson yards per catch => "sport":"nfl","kind":"stat","p":["Justin Jefferson"],"m":["ypr"]
+ceedee lamb games with 10+ catches => "sport":"nfl","kind":"count","p":["CeeDee Lamb"],"c":[["receptions",">=",10]]
+travis kelce receiving touchdowns in the playoffs => "sport":"nfl","kind":"stat","p":["Travis Kelce"],"m":["receivingTouchdowns"],"ty":3
+tj watt sacks 2021 => "sport":"nfl","kind":"stat","p":["T.J. Watt"],"m":["sacks"],"seasons":[2021,2021]
+myles garrett vs micah parsons => "sport":"nfl","kind":"compare","p":["Myles Garrett","Micah Parsons"]
+brandon aubrey field goal percentage => "sport":"nfl","kind":"stat","p":["Brandon Aubrey"],"m":["fgp"]
+last time mahomes threw 4 touchdowns => "sport":"nfl","kind":"find","p":["Patrick Mahomes"],"c":[["passingTouchdowns",">=",4]],"order":"last"
+mahomes games with 0 interceptions and 3+ touchdowns => "sport":"nfl","kind":"count","p":["Patrick Mahomes"],"c":[["interceptions","=",0],["passingTouchdowns",">=",3]]
+peyton manning passer rating 2013 => "sport":"nfl","kind":"stat","p":["Peyton Manning"],"m":["rating"],"seasons":[2013,2013]
+aaron judge home runs 2024 => "sport":"mlb","kind":"stat","p":["Aaron Judge"],"m":["homeRuns"],"seasons":[2024,2024]
+shohei ohtani era 2023 => "sport":"mlb","kind":"stat","p":["Shohei Ohtani"],"m":["era"],"seasons":[2023,2023],"role":"pitching"
+judge vs ohtani 2024 => "sport":"mlb","kind":"compare","p":["Aaron Judge","Shohei Ohtani"],"seasons":[2024,2024]
+how many multi home run games does judge have => "sport":"mlb","kind":"count","p":["Aaron Judge"],"c":[["homeRuns",">=",2]]
+aaron judge longest hitting streak => "sport":"mlb","kind":"streak","p":["Aaron Judge"],"c":[["hits",">=",1]]
+mookie betts batting average vs giants => "sport":"mlb","kind":"stat","p":["Mookie Betts"],"m":["avg"],"oppname":"Giants"
+juan soto obp last 30 games => "sport":"mlb","kind":"stat","p":["Juan Soto"],"m":["obp"],"last":30
+gerrit cole strikeouts 2023 => "sport":"mlb","kind":"stat","p":["Gerrit Cole"],"m":["strikeOuts"],"seasons":[2023,2023]
+10 strikeout games by tarik skubal => "sport":"mlb","kind":"count","p":["Tarik Skubal"],"c":[["strikeOuts",">=",10]]
+connor mcdavid points this season => "sport":"nhl","kind":"stat","p":["Connor McDavid"],"m":["points"],"seasons":[2027,2027]
+mcdavid career hat tricks => "sport":"nhl","kind":"count","p":["Connor McDavid"],"c":[["goals",">=",3]],"career":1
+auston matthews goals at home this season => "sport":"nhl","kind":"stat","p":["Auston Matthews"],"m":["goals"],"home":1,"seasons":[2027,2027]
+ovechkin career goals => "sport":"nhl","kind":"stat","p":["Alex Ovechkin"],"m":["goals"],"career":1,"agg":"total"
+crosby vs ovechkin career points => "sport":"nhl","kind":"compare","p":["Sidney Crosby","Alex Ovechkin"],"m":["points"],"career":1,"agg":"total"
+longest point streak by nathan mackinnon => "sport":"nhl","kind":"streak","p":["Nathan MacKinnon"],"c":[["points",">=",1]]
+connor hellebuyck save percentage 2024-25 => "sport":"nhl","kind":"stat","p":["Connor Hellebuyck"],"m":["svp"],"seasons":[2025,2025]
+most goals in a game by sidney crosby => "sport":"nhl","kind":"best","p":["Sidney Crosby"],"m":["goals"]
+caitlin clark vs angel reese rookie season => "sport":"wnba","kind":"compare","p":["Caitlin Clark","Angel Reese"],"nth":[1,1]
+a'ja wilson ppg 2024 => "sport":"wnba","kind":"stat","p":["A'ja Wilson"],"m":["points"],"seasons":[2024,2024]
+how many 30 point games does caitlin clark have => "sport":"wnba","kind":"count","p":["Caitlin Clark"],"c":[["points",">=",30]]
+paige bueckers last 5 games => "sport":"wnba","kind":"stat","p":["Paige Bueckers"],"last":5
+sabrina ionescu threes per game 2023 => "sport":"wnba","kind":"stat","p":["Sabrina Ionescu"],"m":["three"],"seasons":[2023,2023]
+breanna stewart double doubles => "sport":"wnba","kind":"count","p":["Breanna Stewart"],"c":[["dbl",">=",2]]
+arch manning passing touchdowns this season => "sport":"cfb","kind":"stat","p":["Arch Manning"],"m":["passingTouchdowns"],"seasons":[2026,2026]
+jeremiah smith receiving yards 2025 => "sport":"cfb","kind":"stat","p":["Jeremiah Smith"],"m":["receivingYards"],"seasons":[2025,2025]
+bo nix college stats => "sport":"cfb","kind":"stat","p":["Bo Nix"]
+zach edey college ppg => "sport":"ncaam","kind":"stat","p":["Zach Edey"],"m":["points"]
+cooper flagg stats at duke => "sport":"ncaam","kind":"stat","p":["Cooper Flagg"]
+juju watkins points per game 2024-25 => "sport":"ncaaw","kind":"stat","p":["JuJu Watkins"],"m":["points"],"seasons":[2025,2025]
+caitlin clark iowa career high => "sport":"ncaaw","kind":"best","p":["Caitlin Clark"],"m":["points"]
+erling haaland goals this season => "sport":"soccer","kind":"stat","p":["Erling Haaland"],"m":["totalGoals"],"seasons":[2026,2026]
+messi goals 2024 => "sport":"soccer","kind":"stat","p":["Lionel Messi"],"m":["totalGoals"],"seasons":[2024,2024]
+mo salah assists 2024-25 => "sport":"soccer","kind":"stat","p":["Mohamed Salah"],"m":["goalAssists"],"seasons":[2024,2024]
+harry kane goals per 90 => "sport":"soccer","kind":"stat","p":["Harry Kane"],"m":["totalGoals"],"basis":"rate"
+haaland vs mbappe => "sport":"soccer","kind":"compare","p":["Erling Haaland","Kylian Mbappé"]
+nfl passing yards leaders => "sport":"nfl","kind":"leaders","m":["passingYards"]
+who leads the nfl in sacks => "sport":"nfl","kind":"leaders","m":["sacks"]
+top 5 rushers 2024 => "sport":"nfl","kind":"leaders","m":["rushingYards"],"seasons":[2024,2024],"limit":5
+most receiving touchdowns in nfl history => "sport":"nfl","kind":"leaders","m":["receivingTouchdowns"],"career":1
+most home runs all time => "sport":"mlb","kind":"leaders","m":["homeRuns"],"career":1
+most home runs in a season => "sport":"mlb","kind":"leaders","m":["homeRuns"],"per":"season"
+who had the best era in 2024 => "sport":"mlb","kind":"leaders","m":["era"],"seasons":[2024,2024]
+mlb stolen base leaders 1985 => "sport":"mlb","kind":"leaders","m":["stolenBases"],"seasons":[1985,1985]
+nhl points leaders 2023-24 => "sport":"nhl","kind":"leaders","m":["points"],"seasons":[2024,2024]
+most wins by a goalie this season => "sport":"nhl","kind":"leaders","m":["wins"],"seasons":[2027,2027]
+wnba scoring leaders 2025 => "sport":"wnba","kind":"leaders","m":["points"],"seasons":[2025,2025]
+premier league top scorers => "sport":"soccer","kind":"leaders","m":["totalGoals"],"league":"eng.1"
+college football rushing leaders => "sport":"cfb","kind":"leaders","m":["rushingYards"]
+mens college basketball scoring leaders => "sport":"ncaam","kind":"leaders","m":["points"]
+mahomes completion percentage on 3rd down => NO
+judge batting average with runners in scoring position => NO
+judge exit velocity => NO
+mcdavid corsi => NO
+mahomes stats in the 4th quarter => NO
+josh allen passing yards in the snow => NO
+messi goals for argentina => NO
+mahomes vs judge => NO
+most passing yards in a game this season => NO
+mahomes salary => NO
+who will win the super bowl => NO

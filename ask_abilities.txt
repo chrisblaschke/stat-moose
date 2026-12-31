@@ -1,0 +1,191 @@
+# One block per ability. Written and frozen before the code for it, half of each block meant NOT to trigger it. Today is 2026-12-28.
+# Corrected after freezing, on review: the two layout questions name their players, the five-block question must list games, and "which Davis" is a fair reply. The scores before any code (100 of 174) used the older expectations.
+# question => settings the query must have ("-x" means setting x must be absent) or NO for a refusal, ASK for "which one do you mean", "names" for the exact players
+## unit: totals or averages
+who has scored more points this season luka or tatum => "kind":"compare","agg":"total"
+does jokic or sabonis have more assists since 2022 => "kind":"compare","agg":"total"
+how many rebounds has wemby grabbed this year => "kind":"stat","agg":"total"
+who had the most blocks in 2015-16 => "kind":"leaders","agg":"total"
+total steals chris paul vs jason kidd career => "kind":"compare","agg":"total"
+which player made the most free throws last season => "kind":"leaders","agg":"total"
+number of turnovers for harden in 2016-17 => "kind":"stat","agg":"total"
+most win shares in 2015-16 => "kind":"leaders","agg":"total","metrics":["ws"]
+who has more win shares since 2004 lebron or chris paul => "kind":"compare","agg":"total","metrics":["ws"]
+who is the better scorer durant or harden career => "kind":"compare","agg":"avg"
+who averages more rebounds giannis or davis career => ASK|"kind":"compare","agg":"avg"
+how many points per game does brunson have this season => "kind":"stat","agg":"avg"
+who scored more per game in 2012-13 melo or kd => "kind":"compare","agg":"avg"
+win shares per 48 leaders 2015-16 => "kind":"leaders","agg":"avg","metrics":["ws"]
+best rebounder in 2018-19 => "kind":"leaders","-agg":0
+curry vs lillard threes last season => "kind":"compare","-agg":0
+most points per 36 this season => "kind":"leaders","basis":"36"
+higher three point percentage curry or thompson career => NO|"metrics":["f3p"]
+## list: how many rows to show
+top 5 points scorers this season => "kind":"leaders","limit":5,"conds":[],"-having":0
+10 players with the most steals in 2019-20 => "kind":"leaders","limit":10,"conds":[],"-quals":0
+top 7 rebounders on the celtics this season => "kind":"leaders","limit":7,"team":2
+name 3 guys with the most 40 point games this year => "kind":"leaders","limit":3,"cnt":1
+list the 15 best free throw shooters last season => "kind":"leaders","limit":15,"metrics":["ftp"]
+top 3 assists games by trae young career => "kind":"best","limit":3,"metrics":["ast"]
+top 20 blocks leaders in 2005-06 => "kind":"leaders","limit":20,"conds":[]
+players with 5 blocks in a game this season => "kind":"find","metrics":[],"conds":[{"k":"blk","op":">=","v":5}],"-limit":5
+luka 10 assist games this season => "kind":"count","conds":[{"k":"ast","op":">=","v":10}]
+who has the most 5 steal games in 2023-24 => "conds":[{"k":"stl","op":">=","v":5}],"-limit":5
+jokic last 5 games points => "last":5,"-limit":5
+sga games with 5 threes => "kind":"count","conds":[{"k":"f3","op":">=","v":5}]
+best 3 point shooters this season min 100 attempts => "metrics":["f3p"],"-limit":3
+flagg first 10 games rebounds => "first":10,"-limit":10
+## raw: plain point difference, not per 100
+jokic plus minus this season => "kind":"stat","metrics":["pm"]
+how much did the warriors outscore opponents by with draymond on the floor in 2016-17 => "kind":"onoff","metrics":["diff"]
+nuggets point differential with jokic on the court this season => "kind":"onoff","metrics":["diff"]
+raw plus minus for tatum in the 2024 playoffs => "kind":"stat","metrics":["pm"]
+thunder plus minus with shai off the floor last season => "kind":"onoff","metrics":["diff"]
+point difference when curry is on the bench 2015-16 => "kind":"onoff","metrics":["diff"]
+nuggets net rating with jokic on the court this season => "kind":"onoff","metrics":["net"]
+celtics points per 100 with tatum off the floor => "kind":"onoff","metrics":["ortg"]
+lebron on off career => NO|"metrics":["onoff"]
+jokic box plus minus this season => "metrics":["bpm"]
+spurs defensive rating with wemby on the floor => "kind":"onoff","metrics":["drtg"]
+outscored per 100 possessions with giannis on the floor 2019-20 => "kind":"onoff","metrics":["net"]
+## show: how to lay out the answer
+luka and tatum side by side this season => "kind":"compare"
+show me a table of jokic and embiid career stats => "kind":"compare","career":1,"names":["Nikola Jokic","Joel Embiid"]
+wemby vs chet blocks in a chart => "kind":"compare","metrics":["blk"],"names":["Victor Wembanyama","Chet Holmgren"]
+graph curry threes by season => "kind":"stat","metrics":["f3"],"by":"season"
+can you put flagg and edey next to each other in a table => "kind":"compare"
+top 10 scorers this season as a list => "kind":"leaders","limit":10
+side by side comparison of kobe and tmac first 200 games => "kind":"compare","first":200
+visual comparison brunson vs maxey this season => "kind":"compare"
+luka shot chart => NO
+what channel is the mavs game on => NO
+lakers depth chart => NO
+nba standings table => "kind":"teams","rank":"rec"
+jokic stats next to jamal murray => "kind":"stat"
+who does wemby play alongside => NO
+lineup chart for the celtics => NO
+## awards: wins against selections, one player or two
+lebron mvps vs all star selections => "kind":"tally","whats":["mvp","allstar"]
+kobe or duncan more all nba teams => "kind":"tally","whats":["allnba"]
+how many mvps and finals mvps does jordan have => "kind":"tally","whats":["mvp","fmvp"]
+compare all star appearances for chris paul and steve nash => "kind":"tally","whats":["allstar"]
+hakeem dpoy awards and all defensive selections => "kind":"tally","whats":["dpoy","alldef"]
+who has more rings curry or lebron => "kind":"tally","whats":["ring"]
+kareem mvps => "kind":"about","what":"mvp"
+how many all star games has durant made => "kind":"about","what":"allstar"
+most all nba selections => "kind":"honor","what":"allnba"
+who won mvp in 2016 => "kind":"honor","what":"mvp"
+magic vs bird career points per game => "kind":"compare","metrics":["pts"]
+lakers championships => "kind":"titles"
+## running: the score during a game, not the final margin
+celtics record when trailing by 15 or more this season => "kind":"team","lead":["trail",15,0]
+how many games have the thunder won after being down 10 plus => "kind":"team","lead":["trail",10,0]
+lakers record when leading at halftime => "kind":"team","lead":["ahead",1,2]
+mavs record when trailing after 3 quarters last season => "kind":"team","lead":["trail",1,3]
+knicks record when they led by 20 or more in 2024-25 => "kind":"team","lead":["ahead",20,0]
+warriors record when up by 10 after the first quarter 2015-16 => "kind":"team","lead":["ahead",10,1]
+luka shooting when down by 10 => NO
+celtics record in games decided by 5 or fewer => "kind":"team","margin":[0,5],"-lead":0
+thunder record when they win by 20 or more => NO|"-lead":0
+bulls record in close games 1995-96 => "kind":"team","margin":[0,5],"-lead":0
+nuggets wins by 15 plus this season => "margin":[15,200],"-lead":0
+who leads the league in assists => "kind":"leaders","-lead":0
+lakers record when lebron leads the team in scoring => NO
+## teamgarbage: whole teams with or without garbage time
+mavs points per game without garbage time this season => "kind":"team","garb":1
+celtics net rating excluding garbage time 2023-24 => "kind":"team","garb":1
+which team scores the most without garbage time this season => "kind":"teams","garb":1
+best point differential excluding garbage time last season => "kind":"teams","rank":"diff","garb":1
+thunder points allowed without garbage time => "kind":"team","garb":1
+how have the nuggets done in garbage time this season => "kind":"team","garb":2
+luka points without garbage time this season => "kind":"stat","garb":1
+celtics record this season => "kind":"team","-garb":0
+who has the most points in garbage time this season => "kind":"leaders","garb":2
+which team scores the most points per game => "kind":"teams","-garb":0
+mavs leading scorers without garbage time => "kind":"leaders","team":6,"garb":1
+celtics record without garbage time => NO
+## nicks: nicknames with first games or seasons
+wemby vs the greek freak first 150 games => "kind":"compare","first":150
+the beard vs dame first 5 seasons => "kind":"compare","nth":[1,5]
+compare ant man and d wade through their first 3 seasons => "kind":"compare","nth":[1,3]
+kg vs the big fundamental first 100 playoff games => "kind":"compare","first":100,"ty":3
+the joker and shaq first 300 games points => "kind":"compare","first":300,"metrics":["pts"]
+spida or book first 250 games => "kind":"compare","first":250
+first quarter points sga vs dame this season => "kind":"compare","qs":[1],"-first":0
+cp3 vs nash career assists => "kind":"compare","career":1,"-first":0
+first 20 games of the season wemby vs chet => "kind":"compare","first":20
+the beard last 20 games => "kind":"stat","last":20
+who had the first triple double this season => "kind":"find"
+## noplayoffs
+lebron career points except playoffs => "ty":2,"metrics":["pts"]
+kobe 50 point games outside the playoffs => "ty":2,"kind":"count"
+jimmy butler career ppg not in the playoffs => "ty":2
+duncan career rebounds other than playoffs => "ty":2,"metrics":["reb"]
+tatum threes aside from the postseason => "ty":2,"metrics":["f3"]
+everything but playoffs for dirk career => "ty":2
+lebron playoff points => "ty":3
+kawhi points only in the playoffs => "ty":3
+kobe career points including playoffs => "ty":23
+giannis playoffs and regular season points => "ty":23
+steph regular season threes 2015-16 => "ty":2
+## named: before or after a named date
+luka ppg since the all star break last season => "part":["after","asb"],"seasons":[2026,2026]
+celtics record before the all star break 2023-24 => "kind":"team","part":["before","asb"]
+points leaders after the all star break 2024-25 => "kind":"leaders","part":["after","asb"]
+wemby stats before christmas this season => "part":["before","xmas"],"seasons":[2027,2027]
+harden post all star break stats 2018-19 => "part":["after","asb"]
+curry threes after christmas 2015-16 => "part":["after","xmas"]
+luka on christmas => "xmas":1,"-part":0
+most all star selections => "kind":"honor"
+luka stats before december 10 2026 => "-part":0
+lakers record since january 1 2026 => "-part":0
+who was an all star in 2019 => "kind":"honor"
+kyrie stats after the lakers trade => NO
+## words: never, without, at least N or more
+how many games has luka had with at least 40 or more points => "kind":"count","conds":[{"k":"pts","op":">=","v":40}]
+jokic games without a turnover this season => "kind":"count","conds":[{"k":"tov","op":"=","v":0}]
+curry games without a three career => "kind":"count","conds":[{"k":"f3","op":"=","v":0}]
+at least 15 or more rebound games by sabonis last season => "kind":"count","conds":[{"k":"reb","op":">=","v":15}]
+ad games with a minimum of 5 or more blocks career => "kind":"count","conds":[{"k":"blk","op":">=","v":5}]
+players who never won mvp with 25000 points => NO
+has jokic never fouled out => NO
+luka games with more than 40 points => "conds":[{"k":"pts","op":">","v":40}]
+kyrie stats without luka => "wo_":1
+luka stats without garbage time => "garb":1
+dirk at most 5 points games => "conds":[{"k":"pts","op":"<=","v":5}]
+## listing: opponents or dates of the games that qualify
+which teams has luka scored 50 against => "kind":"count","show":"opp"
+what dates did kobe score 60 or more => "kind":"count","show":"dates"
+list the opponents jokic had a triple double against this season => "kind":"count","show":"opp"
+on which days has wemby had 5 blocks this season => "kind":"count","show":"dates"
+who did damian lillard drop 60 on => "kind":"count","show":"opp"
+when did klay score 60 => "kind":"find"|"show":"dates"
+luka points against the celtics career => "kind":"stat","-show":0
+which team allows the most points => "kind":"teams","-show":0
+how many 50 point games does luka have => "kind":"count","-show":0
+luka stats by opponent => "kind":"stat","by":"opp"
+which teams have the best record => "kind":"teams","-show":0
+## yearly: a record or stat for each season of a career
+lebron team record each season => "kind":"stat","metrics":["rec"],"by":"season"
+chris paul career record by season => "kind":"stat","metrics":["rec"],"by":"season"
+lakers record by season since 2010 => "kind":"team","by":"season"
+year by year record of the spurs since 1998 => "kind":"team","by":"season"
+kawhi win loss record season by season => "kind":"stat","metrics":["rec"],"by":"season"
+what was the bulls record in each season of the 1990s => "kind":"team","by":"season"
+spurs record 1998-99 => "kind":"team","-by":0
+celtics record this season => "kind":"team","-by":0
+kobe ppg by season => "kind":"stat","metrics":["pts"],"by":"season"
+kobe career high => "kind":"best"
+best record in a season => "kind":"teams"
+## inout: a team's results with a player in or out
+mavs point differential without luka 2023-24 => "kind":"team","metrics":["diff"],"wo_":1
+sixers point difference when embiid plays 2022-23 => "kind":"team","metrics":["diff"],"wi_":1
+nuggets margin of victory without jokic this season => "kind":"team","metrics":["diff"],"wo_":1
+bucks point differential in games giannis missed 2023-24 => "kind":"team","metrics":["diff"],"wo_":1
+warriors average margin with steph playing 2016-17 => "kind":"team","metrics":["diff"],"wi_":1
+spurs point differential this season => "kind":"team","metrics":["diff"]
+mavs record without luka 2023-24 => "kind":"team","metrics":["rec"],"wo_":1
+which team has the best point differential => "kind":"teams","rank":"diff"
+suns point difference with booker off the floor this season => "kind":"onoff","metrics":["diff"]
+kyrie stats without luka 2024-25 => "kind":"stat","wo_":1
+luka plus minus without kyrie => "kind":"stat","metrics":["pm"],"wo_":1

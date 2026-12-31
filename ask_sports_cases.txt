@@ -1,0 +1,82 @@
+# Frozen before first run. sport | original question | required parsed query (subset; ! = refuse) | required answer facts (all); OPEN checks the comparison link.
+# Season figures from ESPN player stats, MLB yearByYear and NHL seasonTotals. Individual games checked against game logs; live tables require correct scope and a Central timestamp, not volatile scores.
+nfl|How many passing yards did Patrick Mahomes throw for in 2024?|stat year=2024 metric=passingYards|3928
+nfl|Derrick Henry rushing touchdowns 2024|stat year=2024 metric=rushingTouchdowns|16
+nfl|Justin Jefferson receptions in 2024|stat year=2024 metric=receptions|103
+nfl|Myles Garrett sacks 2024|stat year=2024 metric=sacks|14
+nfl|Mahomes vs Josh Allen passer rating 2024|compare year=2024 metric=rating|93.5;101.4;OPEN
+nfl|Mahomes passing yards on the road in his first 3 games of 2024|stat year=2024 first=3 home=0|217
+nfl|Who had the third most passing yards in the NFL in 2024?|leaders year=2024 rank=3 metric=passingYards|Mayfield;4500
+nfl|How many Super Bowls has Tom Brady won?|awards award=title|7
+nfl|Bills next game|next|Buffalo;CT
+nfl|Mahomes passing yards 2024 when blitzed|!|-
+mlb|Aaron Judge total home runs in 2024|stat year=2024 metric=homeRuns|58
+mlb|Show me Shohei Ohtani's 2023 OPS|stat year=2023 metric=ops|1.066
+mlb|Gerrit Cole 2023 ERA|stat year=2023 metric=era|2.63
+mlb|Ohtani pitching strikeouts in 2023|stat year=2023 metric=strikeOuts|167
+mlb|Judge vs Ohtani 2024 hits|compare year=2024 metric=hits|180;197;OPEN
+mlb|How many homers for Aaron Judge in his last 3 games of 2024?|stat last=3 year=2024|2
+mlb|Top 5 MLB home run hitters in 2024|leaders year=2024 limit=5 metric=homeRuns|Judge;58
+mlb|All time MLB home run leaders|leaders career=1 metric=homeRuns|Bonds;762
+mlb|New York Yankees schedule 2024|schedule year=2024|Yankees;CT
+mlb|Judge home runs off lefties in 2024|!|-
+nhl|Connor McDavid goals 2023-24|stat year=2024 metric=goals|32
+nhl|How many assists did Alex Ovechkin have in 2023-24?|stat year=2024 metric=assists|34
+nhl|Igor Shesterkin save percentage 2023-24|stat year=2024 metric=svp|.913
+nhl|Wayne Gretzky career points|stat career=1 metric=points|2857
+nhl|Gretzky 1981-82 goals|stat year=1982 metric=goals|92
+nhl|McDavid season high in points in 2023-24|best year=2024 metric=points|6
+nhl|Who led the NHL in points in 2023-24?|leaders year=2024 metric=points|Kucherov;144
+nhl|Most career points in NHL history|leaders career=1 metric=points|Gretzky;2857
+nhl|NHL standings|standings|CT
+nhl|McDavid points after a penalty kill|!|-
+wnba|Caitlin Clark points per game in 2024|stat year=2024 metric=points basis=game|19.2
+wnba|A'ja Wilson total points 2024|stat year=2024 metric=points|1021
+wnba|Breanna Stewart rebounds in 2024|stat year=2024 metric=rebounds|323
+wnba|Caitlin Clark vs Aja Wilson assists in the 2024 WNBA season|compare year=2024 metric=assists|337;88;OPEN
+wnba|How many assists did Caitlin Clark have on May 14 2024?|stat metric=assists date=2024-05-14|3
+wnba|Caitlin Clark lowest points in her first 3 WNBA games|best first=3 low=1|9
+wnba|How many 20+ point games for Caitlin Clark in her first 4 WNBA games?|count first=4 cond=points|2
+wnba|WNBA points per game leaders 2024|leaders year=2024 metric=points basis=game|Wilson;26.9
+wnba|Indiana Fever last game|last_game|Fever;CT
+wnba|Clark points in 2024 WNBA games without Boston|!|-
+cfb|Cam Ward college passing yards in 2024|stat year=2024 metric=passingYards|4313
+cfb|How many touchdown passes for Cam Ward in 2024 college football?|stat year=2024 metric=passingTouchdowns|39
+cfb|Ashton Jeanty 2024 CFB rushing yards|stat year=2024 metric=rushingYards|2601
+cfb|Travis Hunter college receiving yards in 2024|stat year=2024 metric=receivingYards|1258
+cfb|Jeanty rushing touchdowns college football 2024|stat year=2024 metric=rushingTouchdowns|29
+cfb|Jeanty rushing yards vs Oregon in 2024 college football|stat year=2024 opp=ORE|192
+cfb|Longest streak of 100+ rushing yard games for Ashton Jeanty in 2024 CFB|streak year=2024 cond=rushingYards|14
+cfb|Who led college football in rushing yards in 2024?|leaders year=2024 metric=rushingYards|Jeanty;2601
+cfb|2024 Heisman Trophy winner|awards year=2024 award=heisman|Hunter
+cfb|Cam Ward college yards only on third down|!|-
+ncaam|Cooper Flagg college points 2024-25|stat year=2025 metric=points|709
+ncaam|How many rebounds did Zach Edey grab in college in 2023-24?|stat year=2024 metric=rebounds|474
+ncaam|Braden Smith NCAA men's basketball assists 2024-25|stat year=2025 metric=assists|313
+ncaam|Zach Edey college points 2023-24|stat year=2024 metric=points|983
+ncaam|Cooper Flagg college assists 2024-25|stat year=2025 metric=assists|156
+ncaam|Cooper Flagg season high points at Duke in 2024-25|best year=2025 metric=points|42
+ncaam|Flagg college points in his last 3 games|stat last=3 metric=points|73
+ncaam|Top 5 men's college basketball assists per game 2024-25|leaders year=2025 limit=5 metric=assists basis=game|Smith;8.7
+ncaam|Duke men's basketball schedule 2024-25|schedule year=2025|Duke;CT
+ncaam|Flagg college points in the second half|!|-
+ncaaw|Caitlin Clark college career points|stat career=1 metric=points|3951
+ncaaw|How many assists for Caitlin Clark at Iowa in 2023-24?|stat year=2024 metric=assists|346
+ncaaw|Paige Bueckers college points in 2024-25|stat year=2025 metric=points|756
+ncaaw|JuJu Watkins points 2024-25 women's college basketball|stat year=2025 metric=points|789
+ncaaw|JuJu Watkins college assists 2024-25|stat year=2025 metric=assists|113
+ncaaw|Caitlin Clark college points vs LSU on April 1 2024|stat date=2024-04-01 opp=LSU|41
+ncaaw|Caitlin Clark season high in points women's college basketball 2023-24|best year=2024 metric=points|49
+ncaaw|Who led women's college basketball in scoring per game in 2023-24?|leaders year=2024 metric=points basis=game|Clark;31.6
+ncaaw|UConn women's basketball schedule 2024-25|schedule year=2025|Conn;CT
+ncaaw|Bueckers college points while trailing|!|-
+soccer|Messi MLS goals 2024|stat year=2024 metric=totalGoals|20
+soccer|How many MLS assists did Lionel Messi have in 2024?|stat year=2024 metric=goalAssists|16
+soccer|Haaland Premier League goals in 2024-25|stat year=2024 metric=totalGoals|22
+soccer|Mohamed Salah goals and assists 2024-25 EPL|stat year=2024 metric=totalGoals,goalAssists|29;18
+soccer|Erling Haaland assists 2024-25 in the Premier League|stat year=2024 metric=goalAssists|3
+soccer|Messi most goals in a game in MLS in 2024|best year=2024 metric=totalGoals|3
+soccer|Messi vs Suarez 2024 MLS goals|compare year=2024 metric=totalGoals|20;OPEN
+soccer|Top 5 Premier League goal scorers in 2024-25|leaders year=2024 metric=totalGoals limit=5|Salah;29
+soccer|Premier League standings|standings|CT
+soccer|Messi goals in Champions League 2024|!|-

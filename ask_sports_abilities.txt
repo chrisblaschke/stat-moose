@@ -1,0 +1,73 @@
+# group | positive trigger or control | question | expected normalized fields (NO = refuse, NBA = keep in NBA)
+1|+|How many times did Judge homer in 2024?|mlb stat m=homeRuns year=2024
+1|+|Games where Shohei homered in 2024|mlb count c=homeRuns:1 year=2024
+1|+|How often did Soto strike out in 2024?|mlb stat m=strikeOuts role=hitting year=2024
+1|+|How many runs did Judge drive in in 2024?|mlb stat m=rbi year=2024
+1|+|Ovi games where he scored in 23-24|nhl count c=goals:1 year=2024
+1|+|How many times did CC rebound in 2024?|wnba stat m=rebounds year=2024
+1|-|Judge batting average 2024|mlb stat m=avg year=2024
+1|-|Shohei at home in 2024 home runs|mlb stat m=homeRuns home=1 year=2024
+1|-|How many runs did Judge score in 2024?|mlb stat m=runs year=2024
+1|-|CC points per game 2024|wnba stat m=points basis=game year=2024
+1|-|Ovi playoff assists in 2024|nhl stat m=assists ty=3 year=2024
+1|-|MLB players who drove in a run against every team|NO
+2|+|McDavid 23-24 assists|nhl stat m=assists year=2024
+2|+|'24 Crosby goals|nhl stat m=goals year=2024
+2|+|Ovi’s points ’22–23|nhl stat m=points year=2023
+2|+|Judge '24 homers|mlb stat m=homeRuns year=2024
+2|+|Salah EPL goals 22-23|soccer stat m=totalGoals year=2022 league=eng.1
+2|+|Mahomes '23 passing yards|nfl stat m=passingYards year=2023
+2|-|McDavid last 23 games goals|nhl stat m=goals last=23 !year
+2|-|Crosby 2+ goals games in 2024|nhl count c=goals:2 year=2024
+2|-|Caitlin Clark 23-24 WNBA assists|NO
+2|-|Judge home runs 21-24|NO
+2|-|McDavid 23-27 goals|NO
+2|-|Salah Premier League shots per 90 in 2024|soccer stat m=totalShots year=2024 basis=rate
+3|+|Caitlin Clark rookie points|wnba stat m=points rookie=1
+3|+|Angel Reese rebounds in her second season|wnba stat m=rebounds nth=2
+3|+|CC assists last season|wnba stat m=assists year=2025
+3|+|McDavid goals in his second year|nhl stat m=goals nth=2
+3|+|Mahomes passing touchdowns in year 2|nfl stat m=passingTouchdowns nth=2
+3|+|Judge sophomore season home runs|mlb stat m=homeRuns nth=2
+3|-|Clark last 2 games in 2024 points|wnba stat m=points last=2 year=2024 !nth
+3|-|WNBA rookie of the year 2024|wnba awards award=roy year=2024
+3|-|Second most home runs in MLB 2024|mlb leaders rank=2 year=2024
+3|-|CC second season in 2024 points|NO
+3|-|Judge last 3 seasons combined OPS|NO
+3|-|Mahomes 2020 passing touchdowns|nfl stat m=passingTouchdowns year=2020
+4|+|Bo Nix college passing yards including bowl games in 2023|cfb stat m=passingYards year=2023 ty=0
+4|+|Bo Nix 2023 bowl game passing touchdowns|cfb stat m=passingTouchdowns year=2023 phase=bowl
+4|+|Ashton Jeanty rushing yards in the CFP in 2024|cfb stat m=rushingYards year=2024 phase=cfp
+4|+|Will Howard college football passing yards including playoffs 2024|cfb stat m=passingYards year=2024 ty=0
+4|+|Total passing yards for Will Howard in the 2024 College Football Playoff|cfb stat m=passingYards year=2024 phase=cfp
+4|+|Derrick Henry college rushing yards including bowls and playoffs 2015|cfb stat m=rushingYards year=2015 ty=0
+4|-|Bo Nix college regular season passing yards 2023|cfb stat m=passingYards ty=2 year=2023 !phase
+4|-|Mahomes playoff passing yards 2023|nfl stat m=passingYards ty=3 year=2023 !phase
+4|-|Who won the Super Bowl in 2023?|nfl awards award=title
+4|-|Ashton Jeanty college rushing yards in 2024|cfb stat m=rushingYards year=2024 ty=0 !phase
+4|-|Who won the 2024 College Football Playoff National Championship?|cfb awards award=title year=2024
+4|-|Bo Nix college Rose Bowl passing touchdowns 2023|NO
+5|+|Mahomes games where he threw for 300 in 2024|nfl count c=passingYards:300 year=2024
+5|+|How many games did Derrick Henry run for 100 yards in 2024?|nfl count c=rushingYards:100 year=2024
+5|+|Josh Allen games where he ran for 50 and threw for 200 in 2024|nfl count c=rushingYards:50,passingYards:200 year=2024
+5|+|How many games did Caitlin Clark score 20 in 2024?|wnba count c=points:20 year=2024
+5|+|Games where Judge drove in 3 in 2024|mlb count c=rbi:3 year=2024
+5|+|Games where Messi scored twice in MLS 2024|soccer count c=totalGoals:2 year=2024
+5|-|Josh Allen passing yards 2024|nfl stat m=passingYards year=2024
+5|-|Derrick Henry 100+ rushing yards in 2024|nfl count c=rushingYards:100 year=2024
+5|-|Mahomes games with 3 passing touchdowns in 2024|nfl count c=passingTouchdowns:3 year=2024
+5|-|Mahomes threw for fewer than three scores with no turnovers|NO
+5|-|Who threw for 300 in the NFL in 2024?|NO
+5|-|Derrick Henry ran for 100 or caught 3 passes in 2024|NO
+6|+|Messi goals in the 2022 World Cup|soccer stat m=totalGoals year=2022 league=fifa.world
+6|+|Mbappe goals in the 2022 World Cup final|soccer stat m=totalGoals year=2022 league=fifa.world stage=final
+6|+|Messi assists in the 2022 World Cup group stage|soccer stat m=goalAssists year=2022 league=fifa.world stage=group
+6|+|Haaland Champions League goals 2022-23|soccer stat m=totalGoals year=2022 league=uefa.champions
+6|+|Salah shots in the Champions League final 2018-19|soccer stat m=totalShots year=2018 league=uefa.champions stage=final
+6|+|Messi goals in the World Cup on 2022-12-18|soccer stat m=totalGoals date=2022-12-18 league=fifa.world
+6|-|Messi MLS goals 2024|soccer stat m=totalGoals year=2024 league=usa.1 !stage
+6|-|Haaland Premier League goals 2022-23|soccer stat m=totalGoals league=eng.1 year=2022 !stage
+6|-|Salah goals in all competitions 2024|NO
+6|-|Messi goals in the World Cup or Copa America 2022|NO
+6|-|World Cup final 2022 combined xG|NO
+6|-|Premier League goals in the final for Haaland in 2023|NO

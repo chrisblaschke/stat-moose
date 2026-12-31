@@ -1,0 +1,55 @@
+# Third set, written blind after everything else, to measure on questions the grammar was never tuned for.
+luka dončić avg vs celtics since 2023 => "kind":"stat","p":["Luka Doncic"],"opp":[2],"seasons":[2023,2027]
+how does cooper flagg do in the second half => "kind":"stat","p":["Cooper Flagg"],"qs":[3,4]
+giannis free throws attempted per game by year => "kind":"stat","p":["giannis"],"m":["fta"],"by":"season"
+Compare Tim Duncan and Kevin Garnett in the playoffs => "kind":"compare","p":["Tim Duncan","Kevin Garnett"],"ty":3
+who's the better passer trae young or tyrese haliburton => "kind":"compare","p":["Trae Young","Tyrese Haliburton"],"m":["ast"]
+paolo banchero 2025-26 season averages => "kind":"stat","p":["Paolo Banchero"],"seasons":[2026,2026]
+number of games lebron has scored 10 or more => "kind":"count","p":["LeBron James"],"c":[["pts",">=",10]]
+how many games has flagg had 5+ steals => "kind":"count","p":["Cooper Flagg"],"c":[["stl",">=",5]]
+zero turnover games by chris paul with 10 assists => "kind":"count","p":["Chris Paul"],"c":[["tov","=",0],["ast",">=",10]]
+russell westbrook 20 20 20 game => "kind":"count","p":["Russell Westbrook"],"c":[["pts",">=",20],["reb",">=",20],["ast",">=",20]]
+when was the last time kd scored 50 => "kind":"find","p":["Kevin Durant"],"c":[["pts",">=",50]],"order":"last"
+jokic's first triple double => "kind":"find","p":["Nikola Jokic"],"c":[["dbl",">=",3]],"order":"first"
+longest streak of games with a three by steph => "kind":"streak","p":["Stephen Curry"],"c":[["f3",">=",1]]
+longest double double streak this season => "kind":"streak","c":[["dbl",">=",2]],"seasons":[2027,2027]
+who has the most 20 point games this year => "kind":"leaders","c":[["pts",">=",20]],"cnt":1,"seasons":[2027,2027]
+rebounds leader in the 2024 playoffs => "kind":"leaders","m":["reb"],"ty":3,"seasons":[2024,2024]
+top 5 scorers of the 2010s => "kind":"leaders","m":["pts"],"seasons":[2011,2020],"limit":5
+most efficient scorers this season min 20 ppg => "kind":"leaders","m":["ts"],"having":[{"k":"pts","op":">=","v":20}],"seasons":[2027,2027]
+lakers assist leaders all time => "kind":"leaders","m":["ast"],"team":13,"career":1,"agg":"total"
+rank players by true shooting this season => "kind":"leaders","m":["ts"],"seasons":[2027,2027]
+where does flagg rank in scoring this season => "kind":"leaders","m":["pts"],"rankof":"Cooper Flagg","seasons":[2027,2027]
+spurs home record 2025-26 => "kind":"team","team":24,"m":["rec"],"home":1,"seasons":[2026,2026]
+how many points per game do the pacers score => "kind":"team","team":11,"m":["pts"]
+thunder record in games decided by 5 or less => "kind":"team","team":25,"m":["rec"],"margin":[0,5]
+devin booker corner threes 2024-25 => "kind":"stat","p":["Devin Booker"],"shot":{"corner":1,"three":1},"seasons":[2025,2025]
+curry shots from 30+ feet => "kind":"stat","p":["Stephen Curry"],"shot":{"lo":30}
+kyrie irving layup percentage => "kind":"stat","p":["Kyrie Irving"],"shot":{"kind":"layup"},"smetric":"pct"
+dirk fadeaways 2010-11 => "kind":"stat","p":["Dirk Nowitzki"],"shot":{"kind":"fade"},"seasons":[2011,2011]
+luka unassisted 3s last season => "kind":"stat","p":["Luka Doncic"],"shot":{"ast":0,"three":1},"seasons":[2026,2026]
+who made the most dunks this season => "kind":"leaders","shot":{"kind":"dunk"},"seasons":[2027,2027]
+flagg v luka per 100 first 82 games no garbage time => "kind":"compare","p":["Cooper Flagg","Luka Doncic"],"basis":"100","first":82,"garb":1
+lebron and jordan rookie seasons => "kind":"compare","p":["LeBron James","Michael Jordan"],"nth":[1,1]
+wemby second season vs chet second season => "kind":"compare","p":["wemby","Chet Holmgren"],"nth":[2,2]
+flagg without blowouts this season => "kind":"stat","p":["Cooper Flagg"],"blow":1,"seasons":[2027,2027]
+sga stats when he plays 35+ minutes => "kind":"stat","p":["sga"],"mins":[35,99]
+klay thompson game 6 stats => "kind":"stat","p":["Klay Thompson"],"ty":3,"gn":6
+tatum in wins vs losses => "kind":"stat","p":["Jayson Tatum"],"by":"win"
+anthony davis december stats => "kind":"stat","p":["Anthony Davis"],"months":[12]
+christmas day scoring leaders => "kind":"leaders","m":["pts"],"xmas":1
+ja morant stats on 1 day rest => "kind":"stat","p":["Ja Morant"],"rest":[1,1]
+harden step backs per game in 2018-19 => "kind":"stat","p":["James Harden"],"shot":{"kind":"step"},"seasons":[2019,2019]
+kevin durant on the thunder => "kind":"stat","p":["Kevin Durant"],"team":25
+shaq lakers years stats => "kind":"stat","p":["Shaquille O'Neal"],"team":13
+donovan mitchell career high assists => "kind":"best","p":["Donovan Mitchell"],"m":["ast"]
+fewest points in a game by jordan => "kind":"best","p":["Michael Jordan"],"m":["pts"],"low":1
+evan mobley per 36 last season => "kind":"stat","p":["Evan Mobley"],"basis":"36","seasons":[2026,2026]
+luka on off this season => "kind":"stat","p":["Luka Doncic"],"m":["onoff"],"seasons":[2027,2027]
+flagg usage in clutch => NO
+lebron's best scoring season => "kind":"leaders","p":["LeBron James"],"m":["pts"],"per":"season"
+games where luka and kyrie both scored 30 => NO
+what's jaylen brown's catch and shoot percentage => NO
+who will win the finals => NO
+flagg's record when he shoots over 50% => "kind":"stat","p":["Cooper Flagg"],"m":["rec"],"c":[["fgp",">",0.5]]
+lamelo ball => "kind":"stat","p":["LaMelo Ball"]
